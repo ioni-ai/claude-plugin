@@ -1,6 +1,6 @@
 ---
 name: internal-audits
-description: Prepare and run internal food-safety audits in IONI (SQF and other frameworks): start an audit, check status, prioritize gaps, propose and apply fixes, recheck sections after new documents are uploaded, and manage clauses. Use when the user asks to audit, prepare for an audit, check gaps, or fix audit findings.
+description: "Prepare and run internal food-safety audits in IONI (SQF and other frameworks): start an audit, check status, prioritize gaps, propose and apply fixes, recheck sections after new documents are uploaded, and manage clauses. Use when the user asks to audit, prepare for an audit, check gaps, or fix audit findings."
 ---
 
 # Internal audits

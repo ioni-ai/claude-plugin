@@ -1,6 +1,6 @@
 ---
 name: facility-setup
-description: Set up an IONI account end to end: invite the team and operators, set operator PINs, create kiosk stations for tablets, print QR codes, set up operational checks, and test the whole loop with logs and deviations links. Use when the user asks to set up their team, operators, PINs, kiosks, tablets, QR codes, checks, or wants to test IONI end to end.
+description: "Set up an IONI account end to end: invite the team and operators, set operator PINs, create kiosk stations for tablets, print QR codes, set up operational checks, and test the whole loop with logs and deviations links. Use when the user asks to set up their team, operators, PINs, kiosks, tablets, QR codes, checks, or wants to test IONI end to end."
 ---
 
 # Facility setup

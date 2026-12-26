@@ -1,6 +1,6 @@
 ---
 name: document-control
-description: Connect and sync QMS/DMS documents from Google Drive, OneDrive, SharePoint, or a local folder into IONI; upload document versions with compliance metadata; check the review queue; and apply confirmed document reviews. Use when the user asks to sync, upload, import, index, or review documents, or asks what needs review.
+description: "Connect and sync QMS/DMS documents from Google Drive, OneDrive, SharePoint, or a local folder into IONI; upload document versions with compliance metadata; check the review queue; and apply confirmed document reviews. Use when the user asks to sync, upload, import, index, or review documents, or asks what needs review."
 ---
 
 # Document control

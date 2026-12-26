@@ -1,6 +1,6 @@
 ---
 name: data-updates
-description: Change structured IONI data safely: facility information, suppliers, materials, products, product groups, process steps, hazards, and operational tasks. Use when the user asks to add, update, correct, import, or undo changes to that data.
+description: "Change structured IONI data safely: facility information, suppliers, materials, products, product groups, process steps, hazards, and operational tasks. Use when the user asks to add, update, correct, import, or undo changes to that data."
 ---
 
 # Data updates

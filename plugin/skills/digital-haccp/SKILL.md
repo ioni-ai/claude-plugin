@@ -1,6 +1,6 @@
 ---
 name: digital-haccp
-description: Build, complete, read, update, and validate the digital HACCP plan in IONI, including facility and team data, product groups, process steps, hazards and CCP/OPRP controls, the process flowchart, and closing validation gaps. Use when the user asks to build, complete, check, fix, or validate their HACCP plan or flowchart, or asks what to do next on the HACCP plan.
+description: "Build, complete, read, update, and validate the digital HACCP plan in IONI, including facility and team data, product groups, process steps, hazards and CCP/OPRP controls, the process flowchart, and closing validation gaps. Use when the user asks to build, complete, check, fix, or validate their HACCP plan or flowchart, or asks what to do next on the HACCP plan."
 ---
 
 # Digital HACCP

@@ -1,6 +1,6 @@
 ---
 name: getting-started
-description: Start here for IONI. Use when the user is new to IONI, asks what to do next or what IONI can do, asks to set up their account, or asks where something is in IONI. Points to the right skill for the goal.
+description: "Start here for IONI. Use when the user is new to IONI, asks what to do next or what IONI can do, asks to set up their account, or asks where something is in IONI. Points to the right skill for the goal."
 ---
 
 # IONI getting started

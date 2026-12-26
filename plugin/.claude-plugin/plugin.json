@@ -1,5 +1,5 @@
 {
-  "name": "ioni",
+  "name": "ioni-food-safety",
   "version": "1.0.0",
   "description": "Food-safety QMS/DMS platform for document control, internal audits, and digital HACCP plans.",
   "author": {
@@ -8,5 +8,6 @@
     "url": "https://ioni.ai"
   },
   "homepage": "https://ioni.ai",
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "privacyPolicyUrl": "https://ioni.ai/privacy-policy"
 }
