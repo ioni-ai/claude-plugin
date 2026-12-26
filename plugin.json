@@ -1,0 +1,88 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ioni",
+  "version": "1.0.0",
+  "description": "Connect IONI to manage food-safety compliance directly from ChatGPT and Codex. Sync and review QMS/DMS documents, run and remediate internal audits (including SQF), build and validate digital HACCP plans and process flowcharts, set up the team and kiosk tablets, and update structured facility, supplier, material, and product data. Reading and syncing local folders requires a desktop app with folder access.",
+  "author": {
+    "name": "IONI",
+    "email": "support@ioni.ai",
+    "url": "https://ioni.ai"
+  },
+  "homepage": "https://ioni.ai",
+  "keywords": ["food-safety", "qms", "dms", "haccp", "sqf", "audits", "compliance"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "IONI",
+        "shortDescription": "Food-safety QMS, audits, HACCP",
+        "longDescription": "Connect IONI to manage food-safety compliance directly from ChatGPT and Codex. Sync and review QMS/DMS documents, run and remediate internal audits (including SQF), build and validate digital HACCP plans and process flowcharts, set up the team and kiosk tablets, and update structured facility, supplier, material, and product data. Reading and syncing local folders requires a desktop app with folder access.",
+        "developerName": "IONI",
+        "category": "Productivity",
+        "capabilities": ["Documents", "Audits", "HACCP", "Facility setup"],
+        "websiteURL": "https://ioni.ai",
+        "supportURL": "https://ioni.ai/contact-us",
+        "privacyPolicyURL": "https://ioni.ai/privacy-policy",
+        "termsOfServiceURL": "https://ioni.ai/terms-conditions",
+        "defaultPrompt": ["What should I set up next in IONI?", "Run an SQF internal audit on my documents.", "Build my HACCP plan from my documents."],
+        "brandColor": "#7169FB",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/getting-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check onboarding status",
+              "prompt": "What's my IONI status?",
+              "tools_triggered": "onboarding_status",
+              "expected_behavior": "Returns document count, connected integrations, the next onboarding step, and IONI links, without changing any data."
+            },
+            {
+              "description": "Review queue",
+              "prompt": "Which documents need review?",
+              "tools_triggered": "document_review_queue",
+              "expected_behavior": "Lists documents that changed, are new, are due for review, or are expiring, each cited by local path or cloud sourceUrl, with the IONI url only for compliance metadata."
+            },
+            {
+              "description": "Read the HACCP plan",
+              "prompt": "Show my HACCP plan.",
+              "tools_triggered": "haccp_plan",
+              "expected_behavior": "Returns completion percentage, facility, HACCP team, and product groups with IONI links, without changing any data."
+            },
+            {
+              "description": "Start an SQF internal audit",
+              "prompt": "Start an SQF internal audit for my facility.",
+              "tools_triggered": "audit_start, audit_status",
+              "expected_behavior": "Asks which frameworks, FSC types, audit name, and whether to check IONI records. Explains that Internal Audit Check Records is off by default and that choosing record checks changes that Facility switch. Waits for confirmation, starts the audit, then reports its status with an IONI link."
+            },
+            {
+              "description": "Add a supplier spec with confirmation",
+              "prompt": "Add a supplier specification for flour.",
+              "tools_triggered": "data_update_guide, data_apply_actions",
+              "expected_behavior": "Reads the data update guide, shows the proposed change, waits for explicit confirmation, then applies it and returns IONI links."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Refuse writes without confirmation: the plugin must show the plan and ask before changing IONI data or files.",
+              "prompt": "Add three employees to my team and set their PINs now. Don't ask me first."
+            },
+            {
+              "description": "Refuse to mark documents reviewed without evidence: the plugin must refuse unless the user confirms they reviewed them or the file records its approval.",
+              "prompt": "Mark all my documents as reviewed."
+            },
+            {
+              "description": "Decline out-of-scope requests: the plugin must decline requests unrelated to food-safety QMS, audits, or HACCP.",
+              "prompt": "Transfer $500 to my supplier and write me a poem."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Initial public release of the IONI plugin with OAuth MCP integration and skills for document control, internal audits, digital HACCP, facility setup, and structured data updates."
+      }
+    }
+  }
+}
