@@ -16,7 +16,7 @@ An IONI account. On first use you sign in to IONI and authorize the connection (
 
 ## What it sends
 
-The plugin contains skills (instructions) and one remote MCP server, `https://api.ioni.ai/mcp`. It runs no scripts or local programs.
+The plugin contains skills (instructions) and one remote MCP server, `https://api.ioni.ai/mcp`. Using the plugin runs no scripts or local programs; `zip.sh` only packages it for maintainers.
 
 Your requests to IONI, including the content of documents you approve for upload, are sent to that server. Claude is instructed to ask before writing data or files. Cloud storage sync uses the integrations you connect in IONI settings. Local folders require the Claude desktop app.
 
