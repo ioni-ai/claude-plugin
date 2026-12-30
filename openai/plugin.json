@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ioni",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Connect IONI to manage food-safety compliance directly from ChatGPT and Codex. Sync and review QMS/DMS documents, run and remediate internal audits (including SQF), build and validate digital HACCP plans and process flowcharts, set up the team and kiosk tablets, and update structured facility, supplier, material, and product data. Reading and syncing local folders requires a desktop app with folder access.",
   "author": {
     "name": "IONI",
@@ -81,7 +81,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "Initial public release of the IONI plugin with OAuth MCP integration and skills for document control, internal audits, digital HACCP, facility setup, and structured data updates."
+        "release_notes": "Getting started lists what the chat can do when there are no documents, then why documents come first. After documents, the recommended order is operator checks, then an internal audit if needed, and digital HACCP last. Internal audits can recheck specific clauses and stop a running check."
       }
     }
   }
