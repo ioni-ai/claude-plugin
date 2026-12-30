@@ -1,6 +1,6 @@
 ---
 name: internal-audits
-description: "Prepare and run internal food-safety audits in IONI (SQF and other frameworks): start an audit, check status, prioritize gaps, propose and apply fixes, recheck sections after new documents are uploaded, and manage clauses. Use when the user asks to audit, prepare for an audit, check gaps, or fix audit findings."
+description: "Prepare and run internal food-safety audits in IONI (SQF and other frameworks): start an audit, check status, prioritize gaps, propose and apply fixes, recheck a section or specific clauses after new documents are uploaded, stop a running check, and manage clauses. Use when the user asks to audit, prepare for an audit, check gaps, or fix audit findings."
 ---
 
 # Internal audits
@@ -27,9 +27,10 @@ An audit checks the facility's documents against a framework, section by section
 5. For each section the user wants to fix, call `audit_fix_gaps` with `auditId`, `framework`, and `sectionId`. Show the proposed fixes before applying anything.
 6. For each fix that needs a document (a procedure, record template, or policy):
    - Draft or find the file, following the `document-control` rules. Upload it with `document_put_file` if it is a local file. Pass `contentBase64` when the file is 2 MB or smaller. If the file is over 2 MB and the tool returns `uploadUrl`, PUT the raw bytes there.
-   - Then call `audit_recheck_section` for that section.
-7. Clauses that are not applicable or are handled outside IONI: use `audit_clause_manage` with `clauseIds` and the user's reason (`conclusion`), or `recordsExternal` when records are kept elsewhere. Set `approve` only when the user approves. Link evidence with `evidenceDocumentId` when there is one.
-8. After all sections are rechecked, call `audit_status` and report the final result with the audit link.
+   - Then call `audit_recheck_section` for that section, or with `clauseIds` when only some clauses need a recheck.
+7. If the user asks to stop a running check, call `audit_stop_check` with `framework`. That stops the underlying gap analysis. Finished clauses keep their results.
+8. Clauses that are not applicable or are handled outside IONI: use `audit_clause_manage` with `clauseIds` and the user's reason (`conclusion`), or `recordsExternal` when records are kept elsewhere. Set `approve` only when the user approves. Link evidence with `evidenceDocumentId` when there is one.
+9. After all sections are rechecked, call `audit_status` and report the final result with the audit link.
 
 ## Rules
 

@@ -1,1 +1,7 @@
 *.zip
+.env
+.env.*
+AGENTS.md
+CLAUDE.md
+.cursor/
+.claude/

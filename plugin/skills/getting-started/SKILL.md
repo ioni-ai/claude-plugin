@@ -10,20 +10,21 @@ IONI is a food-safety QMS/DMS platform. It holds the facility's documents, inter
 ## First step every time
 
 1. Call `onboarding_status`. It returns document count, connected storage, the review queue count, the next onboarding step, and a `links` object with IONI URLs.
-2. Tell the user where they are in one or two sentences, then offer the next step.
-3. Share the IONI URLs from tool results for IONI pages (audits, HACCP, tasks, settings, team, kiosks). Do not invent or guess URLs. When you mention a document, cite the file itself: for a local file, use its `path` in the attached folder so the user can open it; for Drive, OneDrive, or SharePoint, use `sourceUrl`. Use the IONI document `url` only for compliance metadata (version, review, expiry, history). IONI document pages do not show the file.
+2. If `documents` is 0, tell the user what they can do in this chat, and why: document control, so SOPs and records keep version, review, and expiry while the files stay where they are; daily operations, so operators log the real checks on tablets and a failed check becomes a deviation; internal audits, so documents are checked against a framework and gaps are fixed; digital HACCP, so the plan is built and validated from those documents. Explain why documents come first: operator checks, audits, and HACCP are built from their SOPs, procedures, specs, and records. Ask them to connect those documents. After documents are in, the user can do whatever they need. If they want a recommended order, prioritize operator checks setup, then an internal audit with SQF or a similar framework if they need one, and digital HACCP last. Follow `nextStep` for how to connect a local folder, or cloud storage only if that is where the files are. If they pick one of these, use the matching skill. Do not walk through team, PIN, or kiosk setup until they ask.
+3. Otherwise tell the user where they are in one or two sentences, then offer the next step. The user can do whatever they need. If they want a recommended next step, prioritize operator checks setup, then an internal audit with SQF or a similar framework if they need one, and digital HACCP last.
+4. Share the IONI URLs from tool results for IONI pages (audits, HACCP, tasks, settings, team, kiosks). Do not invent or guess URLs. When you mention a document, cite the file itself: for a local file, use its `path` in the attached folder so the user can open it; for Drive, OneDrive, or SharePoint, use `sourceUrl`. Use the IONI document `url` only for compliance metadata (version, review, expiry, history). IONI document pages do not show the file.
 
 ## Which skill fits which goal
 
 | User goal                                                                                | Skill              |
 | ---------------------------------------------------------------------------------------- | ------------------ |
 | Connect Drive, OneDrive, SharePoint, or a local folder; upload documents; review changes | `document-control` |
+| Set up the team, operator PINs, kiosk tablets, operational checks, and test end to end   | `facility-setup`   |
 | Run an internal audit (SQF or other frameworks), fix gaps, recheck                       | `internal-audits`  |
 | Build, complete, check, or ask what to do next on the digital HACCP plan or flowcharts   | `digital-haccp`    |
-| Set up the team, operator PINs, kiosk tablets, operational checks, and test end to end   | `facility-setup`   |
 | Change facility, supplier, material, or product data                                     | `data-updates`     |
 
-If the goal spans several areas, do them in this order: documents, then facility data, then HACCP, then audits, then the tablet test. Documents and facility data feed the HACCP plan and audits.
+Start with documents. After that, the user can do whatever they need. If the goal spans several areas, prioritize operator checks setup, then an internal audit with SQF or a similar framework if they need one, and digital HACCP last. Documents feed operator checks, audits, and the HACCP plan.
 
 If the user asks what to do next on the HACCP plan, follow `digital-haccp`: add documents, run validation, fix the gaps it reports, and re-run until every requirement is green.
 
